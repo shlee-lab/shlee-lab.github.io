@@ -5,7 +5,7 @@
       <div id="{{ entry.key | escape }}" class="row publication-row">
         <div class="col-sm-2 publication-media{% if entry.preview %} preview{% endif %}">
         {%- if entry.abbr -%}
-          {%- if proceedings contains entry.type or entry.preview == nil -%}
+          {%- if proceedings contains entry.type or entry.preview == nil or entry.show_venue_badge == 'true' -%}
             {%- assign venue = site.data.venues[entry.abbr] -%}
             <div class="venue-badge-row">
               <abbr class="venue-badge{% if venue.color %} venue-badge-colored{% endif %}"
@@ -39,7 +39,7 @@
 
         <div class="col-sm-8">
         <!-- Title -->
-        <div class="title">{{entry.title}}</div>
+        <div class="title">{{ entry.display_title | default: entry.title }}</div>
         <!-- Author -->
         <div class="author">
         {% assign author_array_size = entry.author_array | size %}
@@ -120,7 +120,7 @@
         {% assign thesis = "thesis,mastersthesis,phdthesis" | split: ','%}
         {% if entry.type == "article" -%}
           {%- capture entrytype -%}<em>{{entry.journal}}</em>{%- endcapture -%}
-        {%- elsif proceedings contains entry.type -%}
+        {%- elsif proceedings contains entry.type or entry.venue_title -%}
           {%- capture entrytype -%}<em>In {{ entry.venue_title | default: entry.booktitle }}</em> {%- endcapture -%}
         {%- elsif entry.type == "misc" and entry.archiveprefix == "arXiv" and entry.eprint -%}
           {%- capture entrytype -%}<em>arXiv:{{ entry.eprint | escape }} (preprint)</em>{%- endcapture -%}
@@ -132,8 +132,12 @@
         {%- assign entrymonth = entry.month | default: "" | strip | capitalize -%}
         {%- assign entryyear = entry.year | default: "" | strip -%}
         {%- assign entrydate = entrymonth | append: " " | append: entryyear | strip -%}
+        {%- assign display_date = entry.venue_date | default: entrydate | escape -%}
         {% assign entrytype_text = entrytype | strip_html | strip %}
-        {%- capture periodical -%}{{ entrytype }}{%- if entrytype_text != "" and entrydate != "" -%}, {% endif -%}{{ entrydate }}{%- endcapture -%}
+        {%- capture periodical -%}
+          {{ entrytype }}{%- if entrytype_text != "" and display_date != "" -%}, {% endif -%}{{ display_date }}
+          {%- if entry.venue_version %} ({{ entry.venue_version | escape }}){% endif -%}
+        {%- endcapture -%}
         <div class="periodical">
           {{ periodical | strip }}
         </div>
@@ -147,7 +151,7 @@
             <a class="abstract btn btn-sm z-depth-0" role="button">Abs</a>
           {%- endif %}
           {%- if entry.arxiv %}
-            <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
+            <a href="https://arxiv.org/abs/{{ entry.arxiv | escape }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
           {%- endif %}
           {%- if entry.bibtex_show %}
             <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>

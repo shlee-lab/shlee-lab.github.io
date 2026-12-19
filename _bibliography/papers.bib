@@ -1,18 +1,25 @@
 ---
 ---
 
-@INPROCEEDINGS{lee2027revisiting,
+@misc{lee2027revisiting,
     abbr={FC},
+    show_venue_badge={true},
     author={Lee, Suhyeon},
-    title={Revisiting Optimal Selfish Mining: Corrected Bounds on Optimal Revenue},
-    booktitle={Financial Cryptography and Data Security (FC)},
-    year={2027},
-    month={February},
-    note={To appear},
-    links_pending={true},
+    title={Revisiting Optimal Selfish Mining: Revenue Bounds and Optimal Stationary Policies},
+    display_title={Revisiting Optimal Selfish Mining},
+    archiveprefix={arXiv},
+    eprint={2612.24760},
+    year={2026},
+    month={December},
+    venue_title={31st International Conference on Financial Cryptography and Data Security},
+    venue_date={Feb 2027},
+    venue_version={short version},
+    arxiv={2612.24760},
+    html={https://arxiv.org/html/2612.24760v1},
+    pdf={https://arxiv.org/pdf/2612.24760},
     preview={fc2027-boundary.png},
     preview_alt={Illustration of a counterexample whose expected reward exceeds the previous boundary reward and stays below the corrected bound},
-    abstract={Selfish mining showed that Bitcoin’s proof-of-work protocol is not incentive-compatible. Sapirshtein et al. then moved from one profitable attack to the problem of finding a revenue-maximizing policy. This optimal selfish mining problem has an infinite state space, which they approximated with finite truncations. We give counterexamples to the stated upper-bound argument and replace the boundary reward with a bound on future rewards that holds at every state and for every feasible action. We show that the corrected finite models give reliable bounds on the infinite-state optimum and report verified revenue intervals. We also prove that an optimal stationary policy exists. A comparison with classical random-walk stopping problems helps explain why a simple formula for that policy remains difficult to find.},
+    abstract={The optimal selfish-mining problem in Bitcoin has an infinite state space. We show that the boundary reward in a previous finite approximation can underestimate future rewards and give a corrected bound. We extend the analysis to the original policy class by showing that policies with infinite expected cycle length have zero relative revenue. The corrected finite models converge to the infinite-state value for each candidate revenue level. For the cases reexamined, the earlier numerical upper bounds remain valid, and we certify tighter revenue intervals. We also prove that a deterministic stationary policy achieves optimal revenue.},
     selected={true}
 }
 
